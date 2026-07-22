@@ -4,14 +4,17 @@ import cors from "cors";
 import { PORT } from './config/config.js';
 import { sequelize } from "./db/conexion.js";
 
-import { FrutasModel } from './models/FrutasModel.js';
+import { ProductoModel } from './models/ProductoModel.js';
+
+import productosRouter from './router/producto.routes.js';
+
 
 const _PORT = PORT || 3000;
 const app = express();
 app.use(express.json());
 app.use(cors());
 
-//app.use('/api', rotuerTypeUsers);
+app.use('/api/productos', productosRouter);
 
 
 const main = async () => {
