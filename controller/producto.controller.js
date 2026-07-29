@@ -1,3 +1,4 @@
+import { Op } from "sequelize";
 import { ProductoModel } from "../models/ProductoModel.js";
 
 export const createProducto = async (req, res) => {
@@ -248,4 +249,38 @@ export const getProductoId = async (req, res) => {
   }
 }
 
+export const getProductoNombre = async (req, res) => {
+  try {
+    const { nombre } = req.params;
 
+    if (!nombre?.trim()) {
+      return res.status(400).json({
+        success: false,
+        mensaje: "Debe ingresar un nombre",
+      });
+    }
+
+    const productos = await ProductoModel.findAll({
+      where: {
+        estado: true,
+        nombre: {
+          [Op.like]: `%${nombre.trim()}%`,
+        },
+      },
+      order: [["id", "ASC"]],
+    });
+
+    return res.status(200).json({
+      success: true,
+      mensaje: "Productos encontrados correctamente",
+      data: productos,
+    });
+
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      mensaje: "Error al buscar productos",
+      error: error.message,
+    });
+  }
+};
